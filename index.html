@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Check In App</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- ── Status Bar ── -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <!-- Signal -->
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+        <rect x="0"  y="6"  width="3.5" height="6"  rx="1" fill="#1C1C1E"/>
+        <rect x="4.5" y="4" width="3.5" height="8"  rx="1" fill="#1C1C1E"/>
+        <rect x="9"  y="2"  width="3.5" height="10" rx="1" fill="#1C1C1E"/>
+        <rect x="13.5" y="0" width="3.5" height="12" rx="1" fill="#1C1C1E"/>
+      </svg>
+      <!-- Wifi -->
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <path d="M8 9.5L9.5 11H6.5L8 9.5Z" fill="#1C1C1E"/>
+        <path d="M5 7.5C6.1 6.4 7 6 8 6C9 6 9.9 6.4 11 7.5L12 6.4C10.6 5 9.4 4.5 8 4.5C6.6 4.5 5.4 5 4 6.4L5 7.5Z" fill="#1C1C1E"/>
+        <path d="M2.5 5C4.2 3.2 6 2.5 8 2.5C10 2.5 11.8 3.2 13.5 5L14.5 3.9C12.5 1.8 10.4 1 8 1C5.6 1 3.5 1.8 1.5 3.9L2.5 5Z" fill="#1C1C1E"/>
+      </svg>
+      <!-- Battery -->
+      <svg width="26" height="13" viewBox="0 0 26 13" fill="none">
+        <rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="#1C1C1E" stroke-opacity="0.35"/>
+        <rect x="2" y="2" width="18" height="9" rx="2" fill="#1C1C1E"/>
+        <path d="M24 4.5V8.5C24.8 8.2 25.5 7.2 25.5 6.5C25.5 5.8 24.8 4.8 24 4.5Z" fill="#1C1C1E" fill-opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 1 — Enter Mobile Number
+  ══════════════════════════════════════ -->
+  <div id="screen1" class="screen active">
+    <div class="screen-content">
+      <div class="screen1-body">
+        <h1 class="s1-title">Enter The Mobile No</h1>
+        <div class="input-wrap">
+          <input
+            id="mobileInput"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder=""
+            class="plain-input"
+          />
+        </div>
+        <p id="inputError" class="input-error hidden">Please enter a valid 10-digit mobile number.</p>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <button id="nextBtn" class="cta-btn" onclick="goToScreen2()">Next</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 2 — Visitor Info
+  ══════════════════════════════════════ -->
+  <div id="screen2" class="screen">
+    <div class="screen-content scrollable">
+      <div class="s2-body">
+
+        <!-- Profile -->
+        <div class="profile-section">
+          <div class="avatar-wrap">
+            <img id="visitorAvatar" src="" alt="Visitor" class="avatar-img" />
+          </div>
+          <h2 class="visitor-name">
+            <span id="visitorNameText">Ranga Rajan</span>
+            <span id="visitorPhone" class="visitor-phone-inline">(7406171517)</span>
+          </h2>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card">
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">App</span>
+              <span class="info-value" id="infoApp">Rapido</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Purpose</span>
+              <span class="info-value" id="infoPurpose">Delivery</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+              <span class="info-label">Last visit</span>
+              <span class="info-value" id="infoLastVisit">29/06/26</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Last Flat Visit</span>
+              <span class="info-value" id="infoLastFlat">105</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flat Number -->
+        <label class="flat-label" for="flatInput">Flat Number</label>
+        <div class="plain-input-wrap">
+          <input id="flatInput" type="text" placeholder="" class="plain-input" />
+        </div>
+        <p id="flatError" class="input-error hidden">Please enter the flat number.</p>
+
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <button id="submitBtn" class="cta-btn" onclick="goToScreen3()">Submit</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 3 — Permission Granted
+  ══════════════════════════════════════ -->
+  <div id="screen3" class="screen">
+    <div class="screen-content s3-content">
+
+      <!-- Background doodle grid (matches screenshot) -->
+      <div class="s3-bg-pattern" aria-hidden="true">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="doodle" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+              <!-- heart outline -->
+              <path d="M12 20 C12 20 6 14 6 10 C6 7 9 5 12 8 C15 5 18 7 18 10 C18 14 12 20 12 20Z"
+                    fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.12"/>
+              <!-- snowflake / asterisk -->
+              <g transform="translate(52,12)" opacity="0.12" stroke="#2F3B8E" stroke-width="1">
+                <line x1="0" y1="-8" x2="0" y2="8"/>
+                <line x1="-8" y1="0" x2="8" y2="0"/>
+                <line x1="-6" y1="-6" x2="6" y2="6"/>
+                <line x1="6" y1="-6" x2="-6" y2="6"/>
+              </g>
+              <!-- smiley -->
+              <circle cx="12" cy="58" r="9" fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.1"/>
+              <circle cx="9.5" cy="56" r="1" fill="#2F3B8E" opacity="0.1"/>
+              <circle cx="14.5" cy="56" r="1" fill="#2F3B8E" opacity="0.1"/>
+              <path d="M9 60 Q12 63 15 60" fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.1"/>
+              <!-- leaf / shield -->
+              <path d="M58 48 C58 48 52 52 52 58 C52 64 58 66 58 66 C58 66 64 64 64 58 C64 52 58 48 58 48Z"
+                    fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.1"/>
+              <!-- circle dots -->
+              <circle cx="68" cy="28" r="5" fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.1"/>
+              <circle cx="30" cy="72" r="4" fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.1"/>
+              <!-- music note -->
+              <path d="M38 22 L42 20 L42 28 C42 30 40 31 39 30 C38 29 38 27 39 27Z"
+                    fill="none" stroke="#2F3B8E" stroke-width="1" opacity="0.1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#doodle)"/>
+        </svg>
+      </div>
+
+      <div class="s3-inner">
+        <img
+          src="police_officer_illustration_1782714571495.jpg"
+          alt="Permission Granted"
+          class="s3-illustration"
+        />
+      </div>
+      <p id="s3DetailsText" class="s3-details"></p>
+    </div>
+    <div class="bottom-bar">
+      <button id="doneBtn" class="cta-btn" onclick="resetApp()">Done</button>
+    </div>
+  </div>
+
+</div><!-- /phone-frame -->
+
+<script src="app.js"></script>
+</body>
+</html>
